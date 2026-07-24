@@ -1,0 +1,151 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Employee Management</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/IdentityDemo.styles.css" asp-append-version="true" />
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        body {
+            background: #f4f6f9;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* Navbar Styling */
+        .custom-navbar {
+            background: linear-gradient(120deg, #1d2671, #c33764);
+            padding: 12px 20px;
+        }
+
+            .custom-navbar .navbar-brand {
+                font-size: 22px;
+                font-weight: 700;
+                color: white !important;
+                letter-spacing: 0.5px;
+            }
+
+                .custom-navbar .navbar-brand i {
+                    margin-right: 8px;
+                    color: #ffd369;
+                }
+
+            .custom-navbar .nav-link {
+                color: white !important;
+                font-weight: 500;
+                margin-right: 10px;
+                transition: 0.3s;
+            }
+
+                .custom-navbar .nav-link:hover {
+                    color: #ffd369 !important;
+                    transform: translateY(-1px);
+                }
+
+        /* Navbar Buttons */
+        .nav-btn {
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+            .nav-btn:hover {
+                transform: scale(1.05);
+            }
+
+        /* Footer */
+        footer {
+            background: white;
+            padding: 12px;
+            margin-top: 40px;
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg custom-navbar shadow-sm sticky-top">
+            <div class="container-fluid">
+
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-users-gear"></i> EMS Project
+                </a>
+
+                <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMenu">
+
+                    <!-- Left Menu -->
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                <i class="fa-solid fa-house"></i> Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Privacy">
+                                <i class="fa-solid fa-shield-halved"></i> Privacy
+                            </a>
+                        </li>
+
+                        @* <li class="nav-item">
+                            <a class="nav-link" asp-controller="Login" asp-action="Login">
+                                <i class="fa-solid fa-user-tie"></i> Employees
+                            </a>
+                        </li> *@
+
+                    </ul>
+
+                    <!-- Right Side Login/Register -->
+                    <div class="d-flex align-items-center">
+                        <partial name="_LoginPartial" />
+                    </div>
+
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- Body Content -->
+    <div class="container-fluid px-4 mt-4">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-top text-muted">
+        <div class="container">
+            <i class="fa-solid fa-copyright"></i>
+            2026 - Employee Management System | Built with ASP.NET Core MVC
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

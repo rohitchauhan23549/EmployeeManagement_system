@@ -1,0 +1,243 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/*body {
+    background: linear-gradient(120deg, #f6d365, #fda085);
+    min-height: 100vh;
+}
+*/
+
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+/* Page background */
+.register-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(120deg, #667eea, #764ba2);
+    animation: fadeIn 1s ease-in;
+}
+
+/* Card */
+.register-card {
+    background: #fff;
+    padding: 30px;
+    width: 100%;
+    max-width: 380px;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: slideUp 0.8s ease;
+}
+
+    /* Headings */
+    .register-card h2 {
+        font-weight: 600;
+    }
+
+/* Inputs */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-control {
+    border-radius: 8px;
+    padding: 10px;
+}
+
+/* Error text */
+.register-card span {
+    font-size: 13px;
+    color: red;
+}
+
+/* Register Button */
+.register-btn {
+    width: 100%;
+    padding: 10px;
+    background: #667eea;
+    border: none;
+    border-radius: 25px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+    .register-btn:hover {
+        background: #5a67d8;
+        transform: translateY(-2px);
+    }
+
+/* Back link */
+.back-link {
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+}
+
+    .back-link:hover {
+        color: #000;
+    }
+
+/* Error box */
+.error-box {
+    background: #ffdddd;
+    padding: 8px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+/* Animations */
+@keyframes slideUp {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* login css */
+.employee-container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+
+.register-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(120deg, #43cea2, #185a9d);
+    animation: fadeIn 1s ease-in;
+}
+
+.register-card {
+    background: #fff;
+    padding: 30px;
+    width: 100%;
+    max-width: 360px;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: slideUp 0.8s ease;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+register-card .form-control {
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.form-check-label {
+    font-size: 14px;
+}
+
+span {
+    font-size: 13px;
+    color: red;
+}
+
+.register-btn {
+    width: 100%;
+    padding: 10px;
+    background: #185a9d;
+    border: none;
+    border-radius: 25px;
+    color: #fff;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+    .register-btn:hover {
+        background: #0f4c81;
+        transform: translateY(-2px);
+    }
+
+.back-link {
+    text-decoration: none;
+    font-size: 14px;
+    color: #555;
+}
+
+    .back-link:hover {
+        color: #000;
+    }
+
+.error-box {
+    background: #ffdddd;
+    padding: 8px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+/*@keyframes slideUp {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}*/
+
+/*@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}*/
+

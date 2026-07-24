@@ -1,0 +1,125 @@
+﻿@model IdentityDemo.Models.Employee
+
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-warning fw-bold mb-0">Edit Employee</h2>
+
+        <a asp-action="List" class="btn btn-secondary px-4 py-2 shadow-sm rounded-3">
+            <i class="bi bi-arrow-left-circle"></i> Back
+        </a>
+    </div>
+
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-warning text-dark rounded-top-4 py-3">
+            <h4 class="mb-0 fw-semibold">
+                <i class="bi bi-pencil-square"></i> Update Employee Details
+            </h4>
+        </div>
+
+        <div class="card-body p-4">
+
+            <form asp-action="Edit" method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+                <input type="hidden" asp-for="Id" />
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label asp-for="FullName" class="form-label fw-semibold"></label>
+                        <input asp-for="FullName" class="form-control rounded-3" placeholder="Enter Full Name" />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label fw-semibold"></label>
+                        <input asp-for="Email" class="form-control rounded-3" placeholder="Enter Email" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Phone" class="form-label fw-semibold"></label>
+                        <input asp-for="Phone" class="form-control rounded-3" placeholder="Enter Phone Number" />
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Designation" class="form-label fw-semibold"></label>
+                        <input asp-for="Designation" class="form-control rounded-3" placeholder="Enter Designation" />
+                        <span asp-validation-for="Designation" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Salary" class="form-label fw-semibold"></label>
+                        <input asp-for="Salary" class="form-control rounded-3" placeholder="Enter Salary" />
+                        <span asp-validation-for="Salary" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="JoiningDate" class="form-label fw-semibold"></label>
+                        <input asp-for="JoiningDate" class="form-control rounded-3" type="date" />
+                        <span asp-validation-for="JoiningDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Gender" class="form-label fw-semibold"></label>
+                        <select asp-for="Gender" class="form-select rounded-3">
+                            <option value="">-- Select Gender --</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <span asp-validation-for="Gender" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="DepartmentId" class="form-label fw-semibold"></label>
+                        <select asp-for="DepartmentId" class="form-select rounded-3" asp-items="ViewBag.Departments">
+                            <option value="">-- Select Department --</option>
+                        </select>
+                        <span asp-validation-for="DepartmentId" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label asp-for="Address" class="form-label fw-semibold"></label>
+                        <textarea asp-for="Address" class="form-control rounded-3" rows="3"
+                                  placeholder="Enter Address"></textarea>
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" asp-for="IsActive" />
+                            <label class="form-check-label fw-semibold" asp-for="IsActive">
+                                Active Employee
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="List" class="btn btn-outline-secondary px-4 py-2 rounded-3">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-warning px-4 py-2 rounded-3 shadow-sm">
+                        <i class="bi bi-save2-fill"></i> Update Employee
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

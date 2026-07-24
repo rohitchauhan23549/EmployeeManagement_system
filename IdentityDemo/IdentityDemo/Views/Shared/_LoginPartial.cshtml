@@ -1,0 +1,77 @@
+﻿@* 
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<Users> signInManager;
+<ul class="navbar-nav ms-auto">
+
+    @if (signInManager.IsSignedIn(User))
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="Employee" asp-action="List">Employee </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="Student" asp-action="Index">Student</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="Login" asp-action="Logout"><i class="fa-solid fa-regular fa-arrow-right-from-bracket"></i>Logout</a>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark " asp-area="" asp-controller="Login" asp-action="Register"><i class="fa-solid fa-user-plus"></i>Register</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="Login" asp-action="Login"><i class="fa-solid fa-user mx-2"></i>Login</a>
+        </li>
+    }
+</ul> *@
+
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<Users> signInManager
+
+<ul class="navbar-nav ms-auto align-items-center">
+
+    @if (signInManager.IsSignedIn(User))
+    {
+        <li class="nav-item">
+            <a class="nav-link text-white fw-semibold" asp-controller="Employee" asp-action="List">
+                <i class="fa-solid fa-user-tie"></i> Employee
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-white fw-bold" asp-controller="Department" asp-action="List">
+                <i class="fa-solid fa-building"></i> Department
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link text-white fw-semibold" asp-controller="Student" asp-action="Index">
+                <i class="fa-solid fa-user-graduate"></i> Student
+            </a>
+        </li>
+
+        <li class="nav-item ms-2">
+            <a class="btn btn-danger btn-sm px-3 rounded-pill fw-semibold"
+               asp-controller="Login" asp-action="Logout">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="btn btn-warning btn-sm px-3 rounded-pill fw-semibold me-2"
+               asp-controller="Login" asp-action="Register">
+                <i class="fa-solid fa-user-plus"></i> Register
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="btn btn-light btn-sm px-3 rounded-pill fw-semibold"
+               asp-controller="Login" asp-action="Login">
+                <i class="fa-solid fa-right-to-bracket"></i> Login
+            </a>
+        </li>
+    }
+
+</ul>

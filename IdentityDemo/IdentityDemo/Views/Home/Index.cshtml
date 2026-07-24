@@ -1,0 +1,115 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<Users> signInManager
+
+<!-- Home Page -->
+<div class="container-fluid p-0">
+
+    <!-- Hero Section -->
+    <div class="text-white text-center py-5"
+         style="background: linear-gradient(120deg, #1d2671, #c33764);">
+
+        <h1 class="display-4 fw-bold">
+            Employee Management System
+        </h1>
+
+        <p class="lead mt-3">
+            Manage Employees, Departments, Salary & Records Easily with Secure Login System
+        </p>
+
+        <!-- ✅ Correct Buttons -->
+        <div class="mt-4">
+
+            @if (signInManager.IsSignedIn(User))
+            {
+                <a asp-controller="Login" asp-action="Logout" class="btn btn-danger btn-lg shadow">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Login" asp-action="Login" class="btn btn-light btn-lg me-2 shadow">
+                    <i class="fa-solid fa-right-to-bracket"></i> Login
+                </a>
+
+                <a asp-controller="Login" asp-action="Register" class="btn btn-warning btn-lg shadow">
+                    <i class="fa-solid fa-user-plus"></i> Register
+                </a>
+            }
+
+        </div>
+
+    </div>
+
+    <!-- Features Section -->
+    <div class="container mt-5">
+        <h2 class="text-center fw-bold mb-4">Project Features</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-3">
+                <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+                    <i class="fa-solid fa-users fa-3x text-primary mb-3"></i>
+                    <h5 class="fw-bold">Employee Records</h5>
+                    <p class="text-muted">
+                        Add, Edit, View and Delete employee information with validation.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+                    <i class="fa-solid fa-shield-halved fa-3x text-success mb-3"></i>
+                    <h5 class="fw-bold">Secure Authentication</h5>
+                    <p class="text-muted">
+                        Login & Register system using ASP.NET Identity.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+                    <i class="fa-solid fa-building fa-3x text-warning mb-3"></i>
+                    <h5 class="fw-bold">Department System</h5>
+                    <p class="text-muted">
+                        Organize employees by department and designation.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+                    <i class="fa-solid fa-chart-line fa-3x text-danger mb-3"></i>
+                    <h5 class="fw-bold">Salary Tracking</h5>
+                    <p class="text-muted">
+                        Manage salary details with better reporting structure.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div class="container mt-5">
+        <div class="card shadow-lg border-0 rounded-4 p-4">
+            <h3 class="fw-bold text-center mb-3">About This Project</h3>
+            <p class="text-muted text-center">
+                This Employee Management System is built using ASP.NET Core MVC, Entity Framework Core,
+                SQL Server, and ASP.NET Identity. It helps organizations to manage employee records securely
+                with modern UI design.
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center py-4 mt-5 bg-light">
+        <p class="mb-0 text-muted">
+            © 2026 - Employee Management System | Built with ASP.NET Core MVC
+        </p>
+    </div>
+
+</div>

@@ -1,0 +1,100 @@
+﻿@* @model IdentityDemo.ViewModels.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-12 col-md-6 col-lg-4">
+            <h1 class="mb-4">Register</h1>
+            <form action="/" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-bg-danger"></div>
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input type="text" name="name" value="" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input type="Email" name="email" value="" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input type="password" name="pass" value="" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label"></label>
+                    <input type="password" name="pass" value="" class="form-control" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+                <div >
+                   <button type="button" class="btn btn-primary" value="Register" >Register</button>
+                </div>
+                <p class="text-center mb-3">
+                    Already have an account?<a asp-controller="Account" asp-action="Login" class="text"></a>
+                </p>
+                <div class="">
+                    <a href="#" asp-controller="Home" asp-action="index" class="text-decoration-none mt-2">Back</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+ *@
+
+@model IdentityDemo.ViewModels.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="register-wrapper">
+    <div class="register-card">
+
+        <h2 class="text-center mb-4">Create Account</h2>
+
+        <form asp-action="Register" method="post">
+
+            <div asp-validation-summary="ModelOnly" class="error-box"></div>
+
+            <div class="form-group">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password"></label>
+                <input asp-for="Password" type="password" class="form-control" />
+                <span asp-validation-for="Password"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ConfirmPassword"></label>
+                <input asp-for="ConfirmPassword" type="password" class="form-control" />
+                <span asp-validation-for="ConfirmPassword"></span>
+            </div>
+
+            <button type="submit" class="register-btn">Register</button>
+
+            <p class="text-center mt-3">
+                Already have an account?
+                <a asp-controller="Login" asp-action="Login">Login</a>
+            </p>
+
+            <div class="text-center">
+                <a asp-controller="Home" asp-action="Index" class="back-link">← Back</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+

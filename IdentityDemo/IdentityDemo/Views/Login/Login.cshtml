@@ -1,0 +1,47 @@
+﻿@model IdentityDemo.ViewModels.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+<div class="register-wrapper">
+    <div class="register-card">
+
+        <h2 class="text-center mb-4">Login</h2>
+
+        <form asp-action="Login" method="post">
+
+            <div asp-validation-summary="ModelOnly" class="error-box"></div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email"></span>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label asp-for="Password"></label>
+                <input asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password"></span>
+            </div>
+
+            <!-- Remember Me -->
+            <div class="form-check mb-3">
+                <input asp-for="RememberMe" class="form-check-input" />
+                <label asp-for="RememberMe" class="form-check-label"></label>
+            </div>
+
+            <button type="submit" class="register-btn">Login</button>
+
+            <p class="text-center mt-3">
+                Don’t have an account?
+                <a asp-controller="Login" asp-action="Register">Register</a>
+            </p>
+
+            <div class="text-center">
+                <a asp-controller="Home" asp-action="Index" class="back-link">← Back</a>
+            </div>
+
+        </form>
+    </div>
+</div>

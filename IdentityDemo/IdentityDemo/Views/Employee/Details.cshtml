@@ -1,0 +1,146 @@
+﻿
+@model IdentityDemo.Models.Employee
+
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10 col-sm-12">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <!-- Header -->
+                <div class="card-header bg-dark text-white text-center rounded-top-4">
+                    <h3 class="mb-0">
+                        <i class="fa-solid fa-id-card"></i> Employee Details
+                    </h3>
+                </div>
+
+                <!-- Body -->
+                <div class="card-body p-4">
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold text-secondary">
+                            Full Name:
+                        </div>
+                        <div class="col-md-8">
+                            @Model.FullName
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold text-secondary">
+                            Email:
+                        </div>
+                        <div class="col-md-8">
+                            @Model.Email
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold text-secondary">
+                            Phone:
+                        </div>
+                        <div class="col-md-8">
+                            @Model.Phone
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold text-secondary">
+                            Department:
+                        </div>
+                        <div class="col-md-8">
+                            @Model.Department
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold text-secondary">
+                            Designation:
+                        </div>
+                        <div class="col-md-8">
+                            @Model.Designation
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold text-secondary">
+                            Salary:
+                        </div>
+                        <div class="col-md-8">
+                            ₹ @Model.Salary
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold text-secondary">
+                            Joining Date:
+                        </div>
+                        <div class="col-md-8">
+                            @Model.JoiningDate.ToString("dd-MMM-yyyy")
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold text-secondary">
+                            Gender:
+                        </div>
+                        <div class="col-md-8">
+                            @Model.Gender
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold text-secondary">
+                            Address:
+                        </div>
+                        <div class="col-md-8">
+                            @Model.Address
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold text-secondary">
+                            Status:
+                        </div>
+                        <div class="col-md-8">
+                            @if (Model.IsActive)
+                            {
+                                <span class="badge bg-success p-2">
+                                    <i class="fa-solid fa-circle-check"></i> Active
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger p-2">
+                                    <i class="fa-solid fa-circle-xmark"></i> Inactive
+                                </span>
+                            }
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Footer Buttons -->
+                <div class="card-footer bg-light d-flex justify-content-between p-3 rounded-bottom-4">
+
+                    <a asp-action="List" class="btn btn-outline-dark btn-lg">
+                        <i class="fa-solid fa-arrow-left"></i> Back
+                    </a>
+
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary btn-lg px-4">
+                        <i class="fa-solid fa-pen-to-square"></i> Edit
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
